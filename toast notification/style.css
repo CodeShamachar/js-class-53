@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+.buttons button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 16px;
+}
+
+.buttons button:nth-child(1) {
+  background: #2ecc71;
+}
+.buttons button:nth-child(2) {
+  background: #e74c3c;
+}
+.buttons button:nth-child(3) {
+  background: #f1c40f;
+  color: #000;
+}
+
+/* Toast box */
+#toastBox {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+}
+
+/* Toast */
+.toast {
+  width: 300px;
+  padding: 16px;
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 20px #00000033;
+  animation: slideIn 0.4s ease;
+  overflow: hidden;
+  position: relative;
+}
+
+.toast.success {
+  border-left: 4px solid #2ecc71;
+}
+.toast.error {
+  border-left: 4px solid #e74c3c;
+}
+.toast.warning {
+  border-left: 4px solid #f1c40f;
+}
+
+.toast p {
+  font-size: 15px;
+  color: #333;
+}
+
+/* Progress Bar */
+.toast::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  animation: progress 4s linear forwards;
+}
+
+.toast.success::after {
+  background: #2ecc71;
+}
+.toast.error::after {
+  background: #e74c3c;
+}
+.toast.warning::after {
+  background: #f1c40f;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
